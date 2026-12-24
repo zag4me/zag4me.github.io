@@ -43,6 +43,7 @@
       font-size: 0.95rem;
     }
     nav a:hover { color: var(--text); }
+    .language-select { margin-left: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); padding: 7px 9px; font-weight: 700; }
     main {
       max-width: 960px;
       width: 100%;
@@ -130,16 +131,14 @@
     <a href="/"><img src="/assets/zag4-logo-dark.svg" alt="ZAG4" /></a>
     <nav>
       <a href="/app/" data-i18n="app">App</a>
-      <a href="/placa/" data-i18n="plate">Placa</a>
-      <a href="https://github.com/zag4me" target="_blank" rel="noopener">GitHub</a>
-      <select id="language" aria-label="Language"><option value="pt">PT-BR</option><option value="en">EN</option></select>
+      <select class="language-select" id="language" aria-label="Language"><option value="en">EN</option><option value="pt">PT-BR</option></select>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="badge">Zone Address Global for me</div>
-      <h1>Chegue direto, sem <span>zigue-zague</span>.</h1>
+      <h1>Chegue direto, sem <span>zig-zag</span>.</h1>
       <p class="subtitle">
         Um código global de 9 caracteres sem banco de dados e sem cadastro.
         Ideal para última milha, entregas locais e áreas sem numeração formal.
@@ -170,12 +169,11 @@
   </main>
 
   <footer>
-    <strong>zag4.me</strong> — Zone Address Global for me · Código aberto em
-    <a href="https://github.com/zag4me" target="_blank" rel="noopener">github.com/zag4me</a>
+    <strong>zag4.me</strong> — Zone Address Global for me
   </footer>
   <script>
-    const translations={pt:{app:"App",plate:"Placa",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zigue-zague",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa A4",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP"},en:{app:"App",plate:"Sign",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate A4 sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes"}};
-    const lang=document.getElementById("language"), saved=localStorage.getItem("zag4-language")||"pt";
+    const translations={pt:{app:"App",plate:"Placa",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa A4",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP"},en:{app:"App",plate:"Sign",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate A4 sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes"}};
+    const lang=document.getElementById("language"), saved=localStorage.getItem("zag4-language")||((navigator.language||"en").toLowerCase().startsWith("pt")?"pt":"en");
     function setHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==="pt"?"pt-BR":"en";document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]||e.textContent);document.querySelector(".badge").textContent=t.badge;document.querySelector("h1").innerHTML=t.title+"<span>"+t.zig+"</span>";document.querySelector(".subtitle").textContent=t.subtitle;document.querySelector(".btn-primary").textContent=t.find;document.querySelector(".btn-secondary").textContent=t.sign;document.querySelectorAll(".card h3")[0].textContent=t.math;document.querySelectorAll(".card h3")[1].textContent=t.quick;document.querySelectorAll(".card h3")[2].textContent=t.cep;localStorage.setItem("zag4-language",lang.value);}
     lang.value=saved;setHomeLanguage();lang.onchange=setHomeLanguage;
   </script>

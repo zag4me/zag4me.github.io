@@ -1,4 +1,4 @@
-const CACHE_NAME = "zag4-app-v1";
+const CACHE_NAME = "zag4-app-v2";
 const APP_SHELL = ["/app/", "/app/index.html", "/app/manifest.json", "/assets/zag4-icon.svg", "/assets/zag4-logo-dark.svg"];
 
 self.addEventListener("install", event => {
