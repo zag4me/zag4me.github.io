@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAG4 App — zag4.me/app</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/zag4-icon.svg" />
+  <link rel="manifest" href="/app/manifest.json" />
+  <style>
+    :root {
+      --bg: #0B1622;
+      --surface: #132436;
+      --border: #223A52;
+      --text: #EEF5FB;
+      --muted: #92ABC2;
+      --accent: #22B8CF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    header img { height: 32px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    label { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: ui-monospace, monospace; font-size: 1rem; text-transform: uppercase;
+    }
+    button {
+      width: 100%; padding: 13px; border-radius: 10px; border: none;
+      background: var(--accent); color: #0B1622; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; margin-top: 12px;
+    }
+    .code-box {
+      text-align: center; padding: 18px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; font-family: ui-monospace, monospace; margin: 14px 0;
+    }
+    .prefix { color: var(--muted); font-size: 1.25rem; font-weight: 700; }
+    .suffix { color: var(--text); font-size: 2.1rem; font-weight: 900; }
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .links a {
+      text-align: center; padding: 10px; border-radius: 10px; text-decoration: none;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 0.9rem;
+    }
+    .meta { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/"><img src="/assets/zag4-logo-dark.svg" alt="ZAG4" /></a>
+      <a href="/placa/" style="color:#92ABC2;text-decoration:none;font-size:0.9rem;">Placa</a>
+    </header>
+    <div class="card">
+      <label for="codeInput">Código ZAG4 (5-4)</label>
+      <input id="codeInput" type="text" placeholder="BNKY7-2KFN" value="BNKY7-2KFN" />
+      <button id="btnDecode">Decodificar código</button>
+      <div class="code-box" id="codeOut">
+        <span class="prefix">BNKY7-</span><span class="suffix">2KFN</span>
+      </div>
+      <div class="meta" id="coordOut">-7.8532, -35.2602</div>
+      <div class="links">
+        <a id="gmapsLink" href="https://www.google.com/maps?q=-7.8532,-35.2602" target="_blank" rel="noopener">Google Maps</a>
+        <a id="wazeLink" href="https://waze.com/ul?ll=-7.8532,-35.2602&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+    const SCALE = 10000;
+    const BASE = 31n;
+    function decode(code) {
+      const clean = code.replace(/[\s-]/g, "").toUpperCase();
+      if (clean.length !== 9) throw new Error("O código deve ter 9 caracteres.");
+      let val = 0n;
+      for (const ch of clean) {
+        const idx = ALPHABET.indexOf(ch);
+        if (idx === -1) throw new Error("Caractere inválido: " + ch);
+        val = val * BASE + BigInt(idx);
+      }
+      const combined = val.toString().padStart(14, "0");
+      const lat = Number(combined.slice(0, 7)) / SCALE - 90;
+      const lon = Number(combined.slice(7, 14)) / SCALE - 180;
+      return { lat: +lat.toFixed(4), lon: +lon.toFixed(4), formatted: clean.slice(0, 5) + "-" + clean.slice(5) };
+    }
+    function render(code) {
+      const res = decode(code);
+      document.getElementById("codeInput").value = res.formatted;
+      document.getElementById("codeOut").innerHTML =
+        '<span class="prefix">' + res.formatted.slice(0, 6) + '</span><span class="suffix">' + res.formatted.slice(6) + '</span>';
+      document.getElementById("coordOut").textContent = res.lat + ", " + res.lon;
+      document.getElementById("gmapsLink").href = "https://www.google.com/maps?q=" + res.lat + "," + res.lon;
+      document.getElementById("wazeLink").href = "https://waze.com/ul?ll=" + res.lat + "," + res.lon + "&navigate=yes";
+    }
+    document.getElementById("btnDecode").addEventListener("click", () => {
+      try { render(document.getElementById("codeInput").value); }
+      catch (e) { document.getElementById("coordOut").textContent = e.message; }
+    });
+    const params = new URLSearchParams(window.location.search);
+    const c = params.get("c") || params.get("code") || window.location.hash.replace("#", "");
+    if (c) { try { render(c); } catch (_) {} }
+  </script>
+</body>
+</html>

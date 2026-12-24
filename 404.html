@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZAG4 — Redirecionando...</title>
+  <script>
+    (function () {
+      var raw = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (raw && !raw.startsWith("app") && !raw.startsWith("placa") && !raw.startsWith("assets")) {
+        var clean = raw.replace(/[^a-zA-Z0-9-]/g, "").toUpperCase();
+        if (clean) {
+          window.location.replace("/app/?c=" + encodeURIComponent(clean));
+          return;
+        }
+      }
+      window.location.replace("/");
+    })();
+  </script>
+</head>
+<body style="background:#0B1622;color:#EEF5FB;font-family:system-ui,sans-serif;padding:40px;text-align:center;">
+  <p>Redirecionando para o <a href="/" style="color:#22B8CF;">ZAG4</a>...</p>
+</body>
+</html>
