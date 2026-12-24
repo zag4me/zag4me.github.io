@@ -140,15 +140,15 @@
       <div class="badge">Zone Address Global for me</div>
       <h1>Chegue direto, sem <span>zig-zag</span>.</h1>
       <p class="subtitle">
-        Um código global de 9 caracteres sem banco de dados e sem cadastro.
-        Ideal para última milha, entregas locais e áreas sem numeração formal.
+        A global 9-character code with no database or registration.
+        Ideal for last-mile delivery, local logistics, and places without formal numbering.
       </p>
       <div class="code-sample" aria-label="Exemplo de código ZAG4">
         <span class="prefix">BNKY7-</span><span class="suffix">2KFN</span>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="/app/">Descobrir meu código</a>
-        <a class="btn btn-secondary" href="/placa/?c=BNKY7-2KFN">Gerar placa A4</a>
+        <a class="btn btn-secondary" href="/sign/?c=BNKY7-2KFN">Generate sign</a>
       </div>
     </section>
 
@@ -172,9 +172,9 @@
     <strong>zag4.me</strong> — Zone Address Global for me
   </footer>
   <script>
-    const translations={pt:{app:"App",plate:"Placa",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa A4",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP"},en:{app:"App",plate:"Sign",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate A4 sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes"}};
+    const translations={pt:{app:"App",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP"},en:{app:"App",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes"}};
     const lang=document.getElementById("language"), saved=localStorage.getItem("zag4-language")||((navigator.language||"en").toLowerCase().startsWith("pt")?"pt":"en");
-    function setHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==="pt"?"pt-BR":"en";document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]||e.textContent);document.querySelector(".badge").textContent=t.badge;document.querySelector("h1").innerHTML=t.title+"<span>"+t.zig+"</span>";document.querySelector(".subtitle").textContent=t.subtitle;document.querySelector(".btn-primary").textContent=t.find;document.querySelector(".btn-secondary").textContent=t.sign;document.querySelectorAll(".card h3")[0].textContent=t.math;document.querySelectorAll(".card h3")[1].textContent=t.quick;document.querySelectorAll(".card h3")[2].textContent=t.cep;localStorage.setItem("zag4-language",lang.value);}
+    function setHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==="pt"?"pt-BR":"en";document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]||e.textContent);document.querySelector(".badge").textContent=t.badge;document.querySelector("h1").innerHTML=t.title+"<span>"+t.zig+"</span>";document.querySelector(".subtitle").textContent=t.subtitle;document.querySelector(".btn-primary").textContent=t.find;document.querySelector(".btn-secondary").textContent=t.sign;document.querySelector(".btn-secondary").href="/sign/?c=BNKY7-2KFN";document.querySelectorAll(".card h3")[0].textContent=t.math;document.querySelectorAll(".card h3")[1].textContent=t.quick;document.querySelectorAll(".card h3")[2].textContent=t.cep;localStorage.setItem("zag4-language",lang.value);}
     lang.value=saved;setHomeLanguage();lang.onchange=setHomeLanguage;
   </script>
 </body>
