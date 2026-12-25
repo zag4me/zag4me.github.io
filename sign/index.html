@@ -23,19 +23,32 @@
     .suffix { color: #0B1622; font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; }
     .url { text-align: center; font-size: 1.5rem; font-weight: 700; color: #0B1622; }
     .url span { color: #22B8CF; }
-    @media print { body { padding: 0; } .no-print { display: none; } .placa { border: none; max-width: none; height: 210mm; width: 297mm; } }
+    .placa { display: grid; grid-template-columns: 1fr 0.8fr; gap: 40px; align-items: center; }
+    .details { display: flex; flex-direction: column; gap: 18px; }
+    .qr-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    #qr { width: min(100%, 260px); height: auto; background: #FFFFFF; padding: 14px; }
+    .scan-note { font-size: 1rem; font-weight: 800; color: #0B1622; }
+    .coordinates { text-align: center; font-family: ui-monospace, monospace; font-size: 1rem; color: #526A80; }
+    @media (max-width: 700px) { body { padding: 12px; } .placa { grid-template-columns: 1fr; gap: 18px; padding: 28px; } .qr-panel { order: -1; } }
+    @media print { body { padding: 0; } .no-print { display: none; } .placa { border: none; max-width: none; height: 210mm; width: 297mm; grid-template-columns: 1fr 0.8fr; } }
   </style>
+  <script src="/sign/qr-code.js"></script>
 </head>
 <body>
   <div class="placa">
-    <div class="top">
-      <img src="/assets/zag4-logo-light.svg" alt="ZAG4" />
-      <span style="font-weight:700;color:#526A80;">Zone Address Global</span>
+    <div class="details">
+      <div class="top">
+        <img src="/assets/zag4-logo-light.svg" alt="ZAG4" />
+        <span style="font-weight:700;color:#526A80;">Zone Address Global</span>
+      </div>
+      <div class="code" id="codeEl"><span class="prefix">BNKY7-</span><span class="suffix">2KFN</span></div>
+      <div class="url" id="urlEl">zag4.me/<span>BNKY7-2KFN</span></div>
+      <div class="coordinates" id="coordinates">-7.8532, -35.2602</div>
     </div>
-    <div class="code" id="codeEl">
-      <span class="prefix">BNKY7-</span><span class="suffix">2KFN</span>
+    <div class="qr-panel">
+      <canvas id="qr" aria-label="QR Code"></canvas>
+      <div class="scan-note">Scan to open location</div>
     </div>
-    <div class="url" id="urlEl">zag4.me/<span>BNKY7-2KFN</span></div>
   </div>
   <script>
     const c = new URLSearchParams(window.location.search).get("c");
@@ -46,6 +59,12 @@
         document.getElementById("codeEl").innerHTML =
           '<span class="prefix">' + f.slice(0, 6) + '</span><span class="suffix">' + f.slice(6) + '</span>';
         document.getElementById("urlEl").innerHTML = 'zag4.me/<span>' + f + '</span>';
+        const value = BigInt(clean.split('').reduce((n, ch) => n * 31n + BigInt("23456789ABCDEFGHJKMNPQRSTUVWXYZ".indexOf(ch)), 0n).toString().padStart(14, "0"));
+        const combined = value.toString().padStart(14, "0");
+        const lat = (Number(combined.slice(0, 7)) / 10000 - 90).toFixed(4);
+        const lon = (Number(combined.slice(7)) / 10000 - 180).toFixed(4);
+        document.getElementById("coordinates").textContent = lat + ", " + lon;
+        QRCode.toCanvas(document.getElementById("qr"), "https://zag4.me/" + f, { errorCorrectionLevel: "H", margin: 4, color: { dark: "#0B1622", light: "#FFFFFF" } });
       }
     }
   </script>
