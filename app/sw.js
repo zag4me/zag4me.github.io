@@ -1,5 +1,5 @@
-const CACHE_NAME = "zag4-app-v2";
-const APP_SHELL = ["/app/", "/app/index.html", "/app/manifest.json", "/assets/zag4-icon.svg", "/assets/zag4-logo-dark.svg"];
+const CACHE_NAME = "zag4-app-v6";
+const APP_SHELL = ["/app/", "/app/index.html", "/app/app.js", "/app/manifest.json", "/assets/css/zag4.css", "/assets/zag4-icon.svg", "/assets/zag4-icon-192.png", "/assets/zag4-icon-512.png", "/assets/zag4-logo-dark.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -13,9 +13,14 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-    return response;
-  }).catch(() => caches.match(event.request).then(response => response || caches.match("/app/"))));
+  event.respondWith(caches.match(event.request).then(cached => {
+    const network = fetch(event.request).then(response => {
+      if (response.ok || response.type === "opaque") {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      }
+      return response;
+    }).catch(() => cached || caches.match("/app/"));
+    return cached || network;
+  }));
 });

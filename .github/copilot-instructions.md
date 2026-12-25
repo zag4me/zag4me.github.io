@@ -49,7 +49,7 @@
 - Antes de concluir, sempre verificar os arquivos efetivamente publicados, não apenas o estado local.
 - A l�ngua oficial e padr�o da interface � ingl�s (`en`). Detectar o idioma do navegador; oferecer PT-BR automaticamente quando o navegador estiver em portugu�s. O seletor deve permitir alternar entre `EN` e `PT-BR` e manter o mesmo padr�o visual na home e no app.
 - Em portugu�s, usar �Szig-zag, nunca �Szigue-zague. Evitar exibir �SBase 31 na home e evitar o texto �SZAG4 (5-4) quando �SZAG4 ou �SZAG4 code/C�digo ZAG4 for suficiente.
-- A home deve ter navega��o discreta com somente o link **App** e o seletor de idioma. N�o exibir GitHub no menu nem no rodap�.
+- A home deve ter navega��o discreta com os links **App**, **About** e o seletor de idioma. N�o exibir GitHub no menu nem no rodap�.
 - A rota oficial da placa � `/sign/`; n�o manter `/placa/`, pois o projeto ainda n�o foi lan�ado. O link da placa deve aparecer somente dentro do app, pr�ximo de Share/Compartilhar e com estilo visual mais discreto que a a��o principal.
 - No app, manter tr�s fluxos claros: encontrar c�digo selecionando um ponto no mapa com Leaflet; abrir c�digo digitando ou seguindo um link; e, ao abrir um c�digo, mostrar a localiza��o no mapa com a��es Google Maps e Waze. Share/Compartilhar aparece no fluxo de encontrar; Google Maps e Waze aparecem no fluxo de abrir. Os links de a��o devem ser responsivos e n�o ficar comprimidos lado a lado.
 - Links compartilhados devem usar sempre o dom�nio curto sem `www`: `https://zag4.me/CODIGO`.
@@ -57,7 +57,7 @@
 - Seguir o design system ZAG4: fundo `#0B1622`, superf�cies `#132436`, bordas `#223A52`, texto `#EEF5FB`, secund�rio `#92ABC2`, accent `#22B8CF`, fonte Inter/system e c�digos monoespa�ados. A��es prim�rias devem ter destaque; Sign deve ser discreto.
 
 ## 7. Processo obrigat�rio antes de publicar
-Antes de qualquer `git commit`/`git push`:
+Antes de qualquer `git commit`/`git push`, pedir consentimento expl?cito do respons?vel; nunca publicar automaticamente ap?s testes locais:
 1. Testar localmente todos os arquivos alterados, n�o apenas `/app/`.
 2. Iniciar servidor web local e navegar pelo browser.
 3. Navegar obrigatoriamente pelas tr?s p?ginas principais: home `/`, app `/app/` e p?gina detalhada `/about/`. N?o considerar a valida??o conclu?da testando apenas uma delas.

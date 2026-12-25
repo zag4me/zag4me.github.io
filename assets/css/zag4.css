@@ -1,0 +1,94 @@
+:root {
+  --zag4-bg: #0B1622;
+  --zag4-surface: #132436;
+  --zag4-border: #223A52;
+  --zag4-text: #EEF5FB;
+  --zag4-muted: #92ABC2;
+  --zag4-accent: #22B8CF;
+  --zag4-accent-hover: #1098AD;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--zag4-bg); color: var(--zag4-text); font-family: Inter, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: var(--zag4-accent); }
+a:hover { color: var(--zag4-accent-hover); }
+button, a, select, input { transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid rgba(34, 184, 207, .45); outline-offset: 2px; }
+.zag4-header { padding: 1.5rem 0; }
+.zag4-header img { height: 36px; }
+.zag4-nav a { color: var(--zag4-muted); font-weight: 700; text-decoration: none; }
+.zag4-nav a:hover { color: var(--zag4-text); }
+.zag4-select, .zag4-input { background: var(--zag4-bg); border: 1px solid var(--zag4-border); color: var(--zag4-text); }
+.zag4-select:focus, .zag4-input:focus { border-color: var(--zag4-accent); box-shadow: 0 0 0 .2rem rgba(34, 184, 207, .2); }
+.zag4-main { padding: clamp(2rem, 5vw, 3rem) 0 5rem; }
+.zag4-main h1, .zag4-main h2 { letter-spacing: -.02em; }
+.zag4-hero-copy { max-width: 600px; }
+.zag4-muted { color: var(--zag4-muted); }
+.zag4-accent { color: var(--zag4-accent); }
+.zag4-badge { background: var(--zag4-surface); border: 1px solid var(--zag4-border); color: var(--zag4-accent); }
+.zag4-primary { background: var(--zag4-accent); border-color: var(--zag4-accent); color: var(--zag4-bg); font-weight: 800; }
+.zag4-primary:hover, .zag4-primary:focus { background: var(--zag4-accent-hover); border-color: var(--zag4-accent-hover); color: var(--zag4-text); }
+.zag4-secondary { background: var(--zag4-surface); border: 1px solid var(--zag4-border); color: var(--zag4-text); }
+.zag4-secondary:hover, .zag4-secondary:focus { border-color: var(--zag4-accent); color: var(--zag4-text); }
+.zag4-card { background: var(--zag4-surface); border: 1px solid var(--zag4-border); box-shadow: 0 16px 36px rgba(0, 0, 0, .12); }
+@media (hover: hover) {
+  .zag4-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .zag4-card:hover { border-color: rgba(34, 184, 207, .55); box-shadow: 0 20px 42px rgba(0, 0, 0, .2); transform: translateY(-2px); }
+}
+.zag4-code { background: var(--zag4-surface); border: 1px solid var(--zag4-border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.zag4-prefix { color: var(--zag4-muted); }
+.zag4-suffix { color: var(--zag4-text); }
+.zag4-footer { border-top: 1px solid var(--zag4-border); color: var(--zag4-muted); }
+.zag4-table { --bs-table-bg: var(--zag4-surface); --bs-table-color: var(--zag4-text); --bs-table-border-color: var(--zag4-border); }
+.zag4-table-wrap { border-color: var(--zag4-border) !important; }
+.zag4-table td { color: var(--zag4-muted); }
+.zag4-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* App-specific presentation */
+.app-shell { max-width: 960px; }
+.app-tabs .nav-link { background: var(--zag4-bg); border: 1px solid var(--zag4-border); color: var(--zag4-muted); font-weight: 700; min-height: 46px; }
+.app-tabs .nav-link.active { background: var(--zag4-accent); border-color: var(--zag4-accent); color: var(--zag4-bg); }
+#map { height: 360px; border: 1px solid var(--zag4-border); border-radius: .75rem; }
+.app-code-box { background: var(--zag4-bg); border: 1px solid var(--zag4-border); }
+.app-code-box .zag4-prefix { font-size: .85em; }
+.app-code-box .zag4-suffix { font-size: 1.35em; font-weight: 800; }
+.app-action { background: var(--zag4-bg); border: 1px solid var(--zag4-border); color: var(--zag4-text); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.app-action:hover { border-color: var(--zag4-accent); color: var(--zag4-text); }
+.app-action.utility { border-style: dashed; color: var(--zag4-muted); }
+
+/* Printable sign */
+.sign-page { background: var(--zag4-text); color: var(--zag4-bg); min-height: 100vh; padding: 1.5rem; }
+.sign-board { width: 100%; max-width: 960px; aspect-ratio: 297 / 210; margin: 0 auto; border: 4px solid var(--zag4-bg); border-radius: 18px; padding: 48px; display: grid; grid-template-columns: 1fr .8fr; gap: 40px; align-items: center; background: var(--zag4-text); }
+.sign-details, .sign-qr-panel { display: flex; flex-direction: column; gap: 18px; }
+.sign-qr-panel { align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.sign-top { display: flex; justify-content: space-between; align-items: center; }
+.sign-top img { height: 52px; }
+.sign-brand-label { color: #526A80; font-weight: 700; }
+.sign-code { text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sign-code .prefix { color: #526A80; font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; }
+.sign-code .suffix { color: var(--zag4-bg); font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 900; }
+.sign-url { color: var(--zag4-bg); font-size: 1.5rem; font-weight: 700; text-align: center; }
+.sign-url span { color: var(--zag4-accent); }
+#qr { width: min(100%, 260px); height: auto; background: #fff; padding: 14px; }
+.sign-note, .sign-coordinates { color: #526A80; text-align: center; }
+.sign-coordinates { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sign-actions { max-width: 960px; margin: 1rem auto 0; display: flex; justify-content: center; gap: .75rem; align-items: center; }
+.sign-actions a, .sign-actions button { background: var(--zag4-bg); border: 1px solid var(--zag4-bg); border-radius: .5rem; color: var(--zag4-text); padding: .55rem .9rem; text-decoration: none; font: inherit; font-weight: 700; }
+.sign-actions button { background: var(--zag4-accent); color: var(--zag4-bg); cursor: pointer; }
+
+@media (max-width: 767.98px) {
+  .zag4-header { padding: 1rem 0; }
+  .zag4-main { padding-bottom: 3rem; }
+  .zag4-main > .row { margin-left: 0; margin-right: 0; }
+  #map { height: 320px; }
+  .sign-page { padding: .75rem; }
+  .sign-board { aspect-ratio: auto; min-height: 620px; grid-template-columns: 1fr; gap: 18px; padding: 24px; }
+  .sign-qr-panel { order: -1; }
+}
+@media print {
+  .sign-page { padding: 0; }
+  .sign-actions { display: none; }
+  .sign-board { border: 0; border-radius: 0; max-width: none; width: 297mm; height: 210mm; }
+  @page { size: A4 landscape; margin: 0; }
+}
