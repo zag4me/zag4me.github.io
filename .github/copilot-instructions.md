@@ -24,7 +24,7 @@
 - **Escala:** `10000` (4 casas decimais �  ~11,1 m N�S)
 - **Comprimento:** `9` caracteres (**sem checksum**), formato `XXXXX-XXXX`.
 - **Test Vector oficial (Marco Zero de Bras�lia):** `lat = -15.7938`, `lon = -47.8827` � `combined = "07420621321173"` � `"AQR94-VNF7"`.
-- A altitude e d�gitos al�m de 4 casas (`@-15.7937902,-47.8827296,878m`) n�o entram no c�digo; apenas latitude/longitude quantizadas em 4 casas s�o usadas.
+- A posi??o oficial de refer?ncia ? `-15.7938, -47.8827`; n?o exibir a string bruta com altitude nos exemplos.
 
 ## 4. Estrutura do Reposit�rio (`zag4me/zag4me.github.io`)
 - `index.html` � Landing page (`https://www.zag4.me/`)
@@ -38,7 +38,7 @@
 
 ## 5. Refer�ncia oficial e precis�o
 - Exemplo oficial: Marco Zero de Bras�lia, `-15.7938, -47.8827` � `AQR94-VNF7`.
-- A string original `@-15.7937902,-47.8827296,878m` serve apenas como fonte; altitude e d�gitos al�m de 4 casas s�o ignorados.
+- A posi??o final usada nos exemplos ? `-15.7938, -47.8827`.
 - `encode()` deve arredondar latitude/longitude para 4 casas; entradas com mais casas n�o aumentam a precis�o nem alteram o contrato.
 - O app come�a centralizado no exemplo de Bras�lia, mas continua gerando c�digos para qualquer ponto escolhido no mapa.
 
@@ -60,7 +60,8 @@
 Antes de qualquer `git commit`/`git push`:
 1. Testar localmente todos os arquivos alterados, n�o apenas `/app/`.
 2. Iniciar servidor web local e navegar pelo browser.
-3. Validar a home `/`, o app `/app/`, links curtos `/CODIGO`, a rota `/sign/`, manifesto, Service Worker e os fluxos principais de UI/UX.
+3. Navegar obrigatoriamente pelas tr?s p?ginas principais: home `/`, app `/app/` e p?gina detalhada `/about/`. N?o considerar a valida??o conclu?da testando apenas uma delas.
+4. Validar tamb?m links curtos `/CODIGO`, a rota `/sign/`, manifesto, Service Worker e os fluxos principais de UI/UX.
 4. Testar idioma padr�o ingl�s e detec��o PT-BR.
 5. Testar encontrar c�digo no mapa, abrir c�digo, Google Maps, Waze, Share e Sign, incluindo visibilidade correta por fluxo.
 6. Validar JavaScript embutido, `git diff --check` e corrigir problemas antes do commit.
