@@ -116,6 +116,9 @@
       margin-top: 56px;
     }
     .card {
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -131,8 +134,7 @@
       font-size: 0.9rem;
     }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
-</head>
+  </style></head>
 <body>
   <header>
     <a href="/"><img src="/assets/zag4-logo-dark.svg" alt="ZAG4" /></a>
@@ -145,45 +147,23 @@
 
   <main>
     <section class="hero">
-      <div class="badge">Zone Address Global for me</div>
-      <h1>Chegue direto, sem <span>zig-zag</span>.</h1>
-      <p class="subtitle">
-        A global 9-character code with no database or registration.
-        Ideal for last-mile delivery, local logistics, and places without formal numbering.
-      </p>
-      <div class="code-sample" aria-label="Exemplo de código ZAG4">
-        <span class="prefix">AQR94-</span><span class="suffix">VNF7</span>
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="/app/">Descobrir meu código</a>
-      </div>
+      <div class="badge" data-i18n="badge">Zone Address Global for me</div>
+      <h1 data-i18n="title">A precise address for the <span>last mile</span>.</h1>
+      <p class="subtitle" data-i18n="subtitle">Turn any gate, entrance or delivery point into a short code that is easy to share, read and use.</p>
+      <div class="code-sample" aria-label="ZAG4 example"><span class="prefix">AQR94-</span><span class="suffix">VNF7</span></div>
+      <div class="actions"><a class="btn btn-primary" href="/app/" data-i18n="find">Find my ZAG4</a></div>
     </section>
-
     <section class="grid">
-      <div class="card">
-        <h3>Matemática pura</h3>
-        <p>Converte latitude e longitude em 9 caracteres no formato 5-4 com escala de 4 casas decimais (~11 m).</p>
-      </div>
-      <div class="card">
-        <h3>Feito para conferir rápido</h3>
-        <p>Os 4 últimos caracteres ficam em destaque para facilitar a leitura e a confirmação por voz no WhatsApp.</p>
-      </div>
-      <div class="card">
-        <h3>Convive com o CEP</h3>
-        <p>Não substitui endereços formais: complementa com o ponto exato do portão, lote ou chácara.</p>
-      </div>
+      <div class="card"><h3 data-i18n="point">Find the exact location</h3><p data-i18n="pointText">Mark a gate, entrance or delivery point on the map.</p></div>
+      <div class="card"><h3 data-i18n="share">Share one short address</h3><p data-i18n="shareText">Share zag4.me/CODE through WhatsApp, a QR Code or a sign.</p></div>
+      <div class="card"><h3 data-i18n="address">Works with your postal address</h3><p data-i18n="addressText">Complement your postal address with the exact final delivery point.</p></div>
     </section>
   </main>
 
   <footer>
     <strong>zag4.me</strong> — Zone Address Global for me
   </footer>
-  <script>
-    const translations={pt:{app:"App",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP",mathText:"Converte latitude e longitude em 9 caracteres no formato 5-4 com escala de 4 casas decimais (~11 m).",quickText:"Os 4 últimos caracteres ficam em destaque para facilitar a leitura e a confirmação por voz no WhatsApp.",cepText:"Não substitui endereços formais: complementa com o ponto exato do portão, lote ou chácara."},en:{app:"App",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes",mathText:"Converts latitude and longitude into 9 characters with approximately 11 m north-south resolution.",quickText:"The last four characters are highlighted for quick reading and voice confirmation.",cepText:"It complements formal addresses with the exact gate, lot or rural property point."}};
-    const lang=document.getElementById("language"), saved=localStorage.getItem("zag4-language")||((navigator.language||"en").toLowerCase().startsWith("pt")?"pt":"en");
-    function setHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==="pt"?"pt-BR":"en";document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]||e.textContent);document.querySelector(".badge").textContent=t.badge;document.querySelector("h1").innerHTML=t.title+"<span>"+t.zig+"</span>";document.querySelector(".subtitle").textContent=t.subtitle;document.querySelector(".btn-primary").textContent=t.find;document.querySelectorAll(".card h3")[0].textContent=t.math;document.querySelectorAll(".card h3")[1].textContent=t.quick;document.querySelectorAll(".card h3")[2].textContent=t.cep;document.querySelectorAll(".card p")[0].textContent=t.mathText;document.querySelectorAll(".card p")[1].textContent=t.quickText;document.querySelectorAll(".card p")[2].textContent=t.cepText;localStorage.setItem("zag4-language",lang.value);}
-    lang.value=saved;setHomeLanguage();lang.onchange=setHomeLanguage;
-  </script>
+<script>const translations={en:{app:'App',about:'About',badge:'Zone Address Global for me',title:'A precise address for the <span>last mile</span>.',subtitle:'Turn any gate, entrance or delivery point into a short code that is easy to share, read and use.',find:'Find my ZAG4',point:'Find the exact location',pointText:'Mark a gate, entrance or delivery point on the map.',share:'Share one short address',shareText:'Share zag4.me/CODE through WhatsApp, a QR Code or a sign.',address:'Works with your postal address',addressText:'Complement your postal address with the exact final delivery point.',step1:'01 - Choose a point',step1Text:'Select the exact location on the map.',step2:'02 - Get a code',step2Text:'Receive a reversible 9-character code.',step3:'03 - Share or navigate',step3Text:'Share the link or open the point in a map.',closing:'Built for last-mile delivery, rural areas, field teams and places without formal numbering.',openApp:'Open the app'},pt:{app:'App',about:'Sobre',badge:'Zone Address Global for me',title:'Um endereço preciso para a <span>última milha</span>.',subtitle:'Transforme qualquer portão, entrada ou ponto de entrega em um código curto, fácil de compartilhar e usar.',find:'Descobrir meu ZAG4',point:'Encontre o local exato',pointText:'Marque um portão, entrada, lote ou ponto de entrega no mapa.',share:'Compartilhe um endereço curto',shareText:'Compartilhe zag4.me/CÓDIGO pelo WhatsApp, QR Code ou uma placa.',address:'Funciona com seu endereço postal',addressText:'Complemente seu endereço postal com o ponto final exato da entrega.',step1:'01 - Escolha um ponto',step1Text:'Selecione o local exato no mapa.',step2:'02 - Receba um código',step2Text:'Receba um código reversível de 9 caracteres.',step3:'03 - Compartilhe ou navegue',step3Text:'Compartilhe o link ou abra o ponto no mapa.',closing:'Feito para entregas de última milha, áreas rurais, equipes de campo e locais sem numeração formal.',openApp:'Abrir o app'}};const lang=document.getElementById('language');function applyHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==='pt'?'pt-BR':'en';document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=t[e.dataset.i18n]||e.innerHTML);localStorage.setItem('zag4-language',lang.value)}lang.value=localStorage.getItem('zag4-language')||((navigator.language||'en').toLowerCase().startsWith('pt')?'pt':'en');applyHomeLanguage();lang.addEventListener('change',applyHomeLanguage);</script>
 </body>
 </html>
 
