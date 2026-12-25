@@ -23,7 +23,8 @@
 - **Base:** `31` (usar `BigInt` em JS)
 - **Escala:** `10000` (4 casas decimais �  ~11,1 m N�S)
 - **Comprimento:** `9` caracteres (**sem checksum**), formato `XXXXX-XXXX`.
-- **Test Vector:** `lat = -15.7938`, `lon = -47.8827` �  `combined = "07420621321173"` �  `"AQR94-VNF7"`.
+- **Test Vector oficial (Marco Zero de Brasília):** `lat = -15.7938`, `lon = -47.8827` → `combined = "07420621321173"` → `"AQR94-VNF7"`.
+- A altitude e dígitos além de 4 casas (`@-15.7937902,-47.8827296,878m`) não entram no código; apenas latitude/longitude quantizadas em 4 casas são usadas.
 
 ## 4. Estrutura do Repositório (`zag4me/zag4me.github.io`)
 - `index.html` � Landing page (`https://www.zag4.me/`)
@@ -35,7 +36,13 @@
 - `assets/` � SVGs oficiais e ícones PWA PNG (`zag4-icon.svg`, `zag4-icon-light.svg`, `zag4-logo-dark.svg`, `zag4-logo-light.svg`, `zag4-icon-192.png`, `zag4-icon-512.png`)
 - `CNAME` � `www.zag4.me`
 
-## 5. Orientações consolidadas de produto e idioma
+## 5. Referência oficial e precisão
+- Exemplo oficial: Marco Zero de Brasília, `-15.7938, -47.8827` → `AQR94-VNF7`.
+- A string original `@-15.7937902,-47.8827296,878m` serve apenas como fonte; altitude e dígitos além de 4 casas são ignorados.
+- `encode()` deve arredondar latitude/longitude para 4 casas; entradas com mais casas não aumentam a precisão nem alteram o contrato.
+- O app começa centralizado no exemplo de Brasília, mas continua gerando códigos para qualquer ponto escolhido no mapa.
+
+## 6. Orientações consolidadas de produto e idioma
 - Responder ao responsável pelo projeto sempre em português.
 - A língua oficial e padrão da interface é inglês (`en`). Detectar o idioma do navegador; oferecer PT-BR automaticamente quando o navegador estiver em português. O seletor deve permitir alternar entre `EN` e `PT-BR` e manter o mesmo padrão visual na home e no app.
 - Em português, usar �Szig-zag⬝, nunca �Szigue-zague⬝. Evitar exibir �SBase 31⬝ na home e evitar o texto �SZAG4 (5-4)⬝ quando �SZAG4⬝ ou �SZAG4 code/Código ZAG4⬝ for suficiente.
@@ -46,7 +53,7 @@
 - O app deve ser PWA instalável, com manifesto válido, ícones PNG 192x192 e 512x512, Service Worker e cache gerenciado. A interface e o cálculo devem funcionar offline após o primeiro carregamento; tiles do OpenStreetMap podem não estar disponíveis offline.
 - Seguir o design system ZAG4: fundo `#0B1622`, superfícies `#132436`, bordas `#223A52`, texto `#EEF5FB`, secundário `#92ABC2`, accent `#22B8CF`, fonte Inter/system e códigos monoespaçados. Ações primárias devem ter destaque; Sign deve ser discreto.
 
-## 6. Processo obrigatório antes de publicar
+## 7. Processo obrigatório antes de publicar
 Antes de qualquer `git commit`/`git push`:
 1. Testar localmente todos os arquivos alterados, não apenas `/app/`.
 2. Iniciar servidor web local e navegar pelo browser.
