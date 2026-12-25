@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -44,6 +44,13 @@
     }
     nav a:hover { color: var(--text); }
     .language-select { margin-left: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); padding: 7px 9px; font-weight: 700; }
+    @media (max-width: 560px) {
+      header { padding: 18px 16px; align-items: flex-start; }
+      header img { height: 32px; }
+      nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+      nav a { margin-left: 0; font-size: .88rem; }
+      .language-select { margin-left: 0; padding: 6px 8px; }
+    }
     main {
       max-width: 960px;
       width: 100%;
