@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZAG4 â€” Zone Address Global for me</title>
+  <title>ZAG4 — Zone Address Global for me</title>
   <link rel="icon" type="image/svg+xml" href="/assets/zag4-icon.svg" />
   <style>
     :root {
@@ -151,26 +151,26 @@
         A global 9-character code with no database or registration.
         Ideal for last-mile delivery, local logistics, and places without formal numbering.
       </p>
-      <div class="code-sample" aria-label="Exemplo de cÃ³digo ZAG4">
+      <div class="code-sample" aria-label="Exemplo de código ZAG4">
         <span class="prefix">AQR94-</span><span class="suffix">VNF7</span>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="/app/">Descobrir meu cÃ³digo</a>
+        <a class="btn btn-primary" href="/app/">Descobrir meu código</a>
       </div>
     </section>
 
     <section class="grid">
       <div class="card">
-        <h3>MatemÃ¡tica pura</h3>
+        <h3>Matemática pura</h3>
         <p>Converte latitude e longitude em 9 caracteres no formato 5-4 com escala de 4 casas decimais (~11 m).</p>
       </div>
       <div class="card">
-        <h3>Feito para conferir rÃ¡pido</h3>
-        <p>Os 4 Ãºltimos caracteres ficam em destaque para facilitar a leitura e a confirmaÃ§Ã£o por voz no WhatsApp.</p>
+        <h3>Feito para conferir rápido</h3>
+        <p>Os 4 últimos caracteres ficam em destaque para facilitar a leitura e a confirmação por voz no WhatsApp.</p>
       </div>
       <div class="card">
         <h3>Convive com o CEP</h3>
-        <p>NÃ£o substitui endereÃ§os formais: complementa com o ponto exato do portÃ£o, lote ou chÃ¡cara.</p>
+        <p>Não substitui endereços formais: complementa com o ponto exato do portão, lote ou chácara.</p>
       </div>
     </section>
   </main>
@@ -179,7 +179,7 @@
     <strong>zag4.me</strong> â€” Zone Address Global for me
   </footer>
   <script>
-    const translations={pt:{app:"App",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um cÃ³digo global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu cÃ³digo",sign:"Gerar placa",math:"MatemÃ¡tica pura",quick:"Feito para conferir rÃ¡pido",cep:"Convive com o CEP",mathText:"Converte latitude e longitude em 9 caracteres no formato 5-4 com escala de 4 casas decimais (~11 m).",quickText:"Os 4 Ãºltimos caracteres ficam em destaque para facilitar a leitura e a confirmaÃ§Ã£o por voz no WhatsApp.",cepText:"NÃ£o substitui endereÃ§os formais: complementa com o ponto exato do portÃ£o, lote ou chÃ¡cara."},en:{app:"App",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes",mathText:"Converts latitude and longitude into 9 characters with approximately 11 m north-south resolution.",quickText:"The last four characters are highlighted for quick reading and voice confirmation.",cepText:"It complements formal addresses with the exact gate, lot or rural property point."}};
+    const translations={pt:{app:"App",badge:"Zone Address Global for me",title:"Chegue direto, sem ",zig:"zig-zag",subtitle:"Um código global de 9 caracteres sem banco de dados e sem cadastro.",find:"Descobrir meu código",sign:"Gerar placa",math:"Matemática pura",quick:"Feito para conferir rápido",cep:"Convive com o CEP",mathText:"Converte latitude e longitude em 9 caracteres no formato 5-4 com escala de 4 casas decimais (~11 m).",quickText:"Os 4 últimos caracteres ficam em destaque para facilitar a leitura e a confirmação por voz no WhatsApp.",cepText:"Não substitui endereços formais: complementa com o ponto exato do portão, lote ou chácara."},en:{app:"App",badge:"Zone Address Global for me",title:"Get there directly, no ",zig:"zig-zag",subtitle:"A global 9-character code with no database and no registration.",find:"Find my code",sign:"Generate sign",math:"Pure mathematics",quick:"Made for quick confirmation",cep:"Works alongside postal codes",mathText:"Converts latitude and longitude into 9 characters with approximately 11 m north-south resolution.",quickText:"The last four characters are highlighted for quick reading and voice confirmation.",cepText:"It complements formal addresses with the exact gate, lot or rural property point."}};
     const lang=document.getElementById("language"), saved=localStorage.getItem("zag4-language")||((navigator.language||"en").toLowerCase().startsWith("pt")?"pt":"en");
     function setHomeLanguage(){const t=translations[lang.value];document.documentElement.lang=lang.value==="pt"?"pt-BR":"en";document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t[e.dataset.i18n]||e.textContent);document.querySelector(".badge").textContent=t.badge;document.querySelector("h1").innerHTML=t.title+"<span>"+t.zig+"</span>";document.querySelector(".subtitle").textContent=t.subtitle;document.querySelector(".btn-primary").textContent=t.find;document.querySelectorAll(".card h3")[0].textContent=t.math;document.querySelectorAll(".card h3")[1].textContent=t.quick;document.querySelectorAll(".card h3")[2].textContent=t.cep;document.querySelectorAll(".card p")[0].textContent=t.mathText;document.querySelectorAll(".card p")[1].textContent=t.quickText;document.querySelectorAll(".card p")[2].textContent=t.cepText;localStorage.setItem("zag4-language",lang.value);}
     lang.value=saved;setHomeLanguage();lang.onchange=setHomeLanguage;
